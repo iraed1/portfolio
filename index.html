@@ -34,14 +34,139 @@
   .ctaPrimary:hover { background: oklch(0.8 0.17 335); }
   .langBtn:hover { border-color: oklch(0.74 0.17 335); color: oklch(0.74 0.17 335); }
   .tiltCard { transition: transform 0.2s ease-out; }
+  a:focus-visible, button:focus-visible { outline: 2px solid oklch(0.74 0.17 335); outline-offset: 3px; }
+
+  .sectionLabel {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: oklch(0.74 0.17 335);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .projectIntro {
+    font-size: 16px;
+    line-height: 1.65;
+    color: oklch(0.75 0.015 320);
+    max-width: 680px;
+    margin: -8px 0 28px;
+  }
+  .flagshipList { display: flex; flex-direction: column; gap: 22px; }
+  .flagshipCard {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 28px;
+    align-items: stretch;
+    background: linear-gradient(135deg, oklch(0.24 0.04 320 / 0.65), oklch(0.19 0.035 320 / 0.65));
+    border: 1px solid oklch(1 0 0 / 0.12);
+    clip-path: polygon(0 0, 100% 0, 100% 96%, 98% 100%, 0 100%);
+    padding: 22px;
+  }
+  .flagshipMedia { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .flagshipShot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid oklch(1 0 0 / 0.12);
+    background: oklch(0.12 0.02 250);
+  }
+  .flagshipShotSecondary { max-height: 168px; object-fit: cover; object-position: top center; }
+  .flagshipBody { display: flex; flex-direction: column; min-width: 0; padding: 8px 6px 6px; }
+  .flagshipKicker {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 6px 14px;
+    background: oklch(0.74 0.17 335 / 0.15);
+    border: 1px solid oklch(0.74 0.17 335 / 0.4);
+    color: oklch(0.74 0.17 335);
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 16px;
+  }
+  .flagshipName {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    margin: 0 0 6px;
+  }
+  .flagshipPitch {
+    font-size: 16px;
+    line-height: 1.65;
+    color: oklch(0.8 0.01 320);
+    margin: 0 0 18px;
+  }
+  .flagshipPoints { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .flagshipPoint {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    color: oklch(0.82 0.01 320);
+    line-height: 1.5;
+  }
+  .flagshipTags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+  .flagshipTag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 7px 12px;
+    background: oklch(1 0 0 / 0.06);
+    border: 1px solid oklch(1 0 0 / 0.12);
+    color: oklch(0.85 0.01 320);
+  }
+  .projectActions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: auto; }
+  .btnPrimary, .btnGhost {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .btnPrimary {
+    background: oklch(0.74 0.17 335);
+    color: oklch(0.12 0.02 320);
+    clip-path: polygon(0 0, 100% 0, 100% 70%, 92% 100%, 0 100%);
+  }
+  .btnGhost { border: 1px solid oklch(1 0 0 / 0.18); }
+  .legacyFeatured {
+    background: linear-gradient(135deg, oklch(0.24 0.04 320 / 0.65), oklch(0.19 0.035 320 / 0.65));
+    border: 1px solid oklch(1 0 0 / 0.12);
+    clip-path: polygon(0 0, 100% 0, 100% 92%, 96% 100%, 0 100%);
+    padding: 48px;
+  }
+  .otherProjectsGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .mobileBar { display: none; }
 
   @media (max-width: 980px) {
     .rail { display: none !important; }
+    .mobileBar {
+      display: flex;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: oklch(0.15 0.035 320 / 0.92);
+      border-bottom: 1px solid oklch(1 0 0 / 0.08);
+      backdrop-filter: blur(10px);
+    }
     .heroGrid { grid-template-columns: 1fr !important; }
     .aboutGrid { grid-template-columns: 1fr !important; }
     .skillsGrid { grid-template-columns: repeat(2, 1fr) !important; }
     .certGrid { grid-template-columns: 1fr !important; }
+    .flagshipCard { grid-template-columns: 1fr; padding: 16px; }
+    .flagshipName { font-size: 28px; }
+    .legacyFeatured { padding: 28px; }
+    .otherProjectsGrid { grid-template-columns: 1fr; }
     h1 { font-size: 40px !important; }
+  }
+  @media (max-width: 640px) {
+    #project, #more-projects { padding-inline: 20px !important; }
+    .flagshipShotSecondary { max-height: 140px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tiltCard, .flagshipCard { transition: none; }
   }
 </style>
 </head>
@@ -65,10 +190,14 @@
         <span style="position:absolute;bottom:5px;right:6px;width:4px;height:4px;border-radius:50%;background:oklch(0.65 0.17 150);"></span>
       </div>
       <div id="navRail" style="display:flex;flex-direction:column;gap:22px;align-items:center;"></div>
-      <button id="langBtn" class="langBtn" style="margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:11px;padding:8px 10px;border-radius:8px;border:1px solid oklch(1 0 0 / 0.15);background:transparent;color:oklch(0.9 0.01 320);cursor:pointer;">EN</button>
+      <button id="langBtn" class="langBtn" type="button" aria-label="Switch to English" style="margin-top:auto;font-family:'JetBrains Mono',monospace;font-size:11px;padding:8px 10px;border-radius:8px;border:1px solid oklch(1 0 0 / 0.15);background:transparent;color:oklch(0.9 0.01 320);cursor:pointer;">EN</button>
     </div>
 
     <div style="flex:1;min-width:0;">
+      <div class="mobileBar">
+        <a href="#hero" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;">Raed Alomari</a>
+        <button id="langBtnMobile" class="langBtn" type="button" style="font-family:'JetBrains Mono',monospace;font-size:12px;min-width:44px;min-height:44px;padding:10px 12px;border-radius:8px;border:1px solid oklch(1 0 0 / 0.15);background:transparent;color:oklch(0.9 0.01 320);cursor:pointer;">EN</button>
+      </div>
       <!-- HERO -->
       <div id="hero" style="position:relative;display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:center;min-height:600px;padding:56px 48px;" class="heroGrid">
         <div id="heroLayer1" style="transition:transform 0.2s ease-out;">
@@ -105,10 +234,17 @@
         <div id="timelineDeck" style="display:flex;gap:18px;overflow-x:auto;padding-bottom:12px;padding-inline-end:48px;"></div>
       </div>
 
-      <!-- PROJECT -->
-      <div id="project" style="position:relative;z-index:3;padding:20px 48px 64px;">
-        <div id="projectLabel" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:oklch(0.74 0.17 335);text-transform:uppercase;margin-bottom:24px;"></div>
-        <div id="projectCard" class="tiltCard" style="background:linear-gradient(135deg, oklch(0.24 0.04 320 / 0.65), oklch(0.19 0.035 320 / 0.65));border:1px solid oklch(1 0 0 / 0.12);clip-path:polygon(0 0,100% 0,100% 92%,96% 100%,0 100%);padding:48px;">
+      <!-- PROJECTS -->
+      <div id="project" style="position:relative;z-index:3;padding:20px 48px 40px;">
+        <div id="projectLabel" class="sectionLabel"></div>
+        <p id="projectIntro" class="projectIntro"></p>
+        <div id="flagshipList" class="flagshipList"></div>
+      </div>
+
+      <!-- EXISTING PROJECTS -->
+      <div id="more-projects" style="position:relative;z-index:3;padding:0 48px 64px;">
+        <div id="legacyProjectLabel" class="sectionLabel"></div>
+        <div id="projectCard" class="tiltCard legacyFeatured">
           <div id="projAward" style="display:inline-block;padding:6px 14px;background:oklch(0.74 0.17 335 / 0.15);border:1px solid oklch(0.74 0.17 335 / 0.4);color:oklch(0.74 0.17 335);font-size:12px;font-family:'JetBrains Mono',monospace;margin-bottom:20px;"></div>
           <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px;">
             <div id="projName" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:34px;"></div>
@@ -119,12 +255,8 @@
           <div id="projTags" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px;"></div>
           <div id="projLinks" style="display:flex;gap:14px;flex-wrap:wrap;"></div>
         </div>
-      </div>
-
-      <!-- MORE PROJECTS -->
-      <div id="more-projects" style="position:relative;z-index:3;padding:0 48px 64px;">
-        <div id="otherProjectsLabel" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.08em;color:oklch(0.74 0.17 335);text-transform:uppercase;margin-bottom:24px;"></div>
-        <div id="otherProjectsGrid" style="display:grid;grid-template-columns:repeat(3, 1fr);gap:18px;"></div>
+        <div id="otherProjectsLabel" class="sectionLabel" style="margin-top:40px;"></div>
+        <div id="otherProjectsGrid" class="otherProjectsGrid"></div>
       </div>
 
       <!-- SKILLS -->
@@ -180,7 +312,7 @@ const CONTENT = {
     nav: [
       { id: 'about', label: 'About' },
       { id: 'journey', label: 'Journey' },
-      { id: 'project', label: 'Project' },
+      { id: 'project', label: 'Projects' },
       { id: 'more-projects', label: 'More' },
       { id: 'skills', label: 'Skills' },
       { id: 'contact', label: 'Contact' }
@@ -191,7 +323,7 @@ const CONTENT = {
     heroTitle1: 'Building systems',
     heroTitle2: 'that work.',
     heroSub: 'IT graduate turning stakeholder needs into practical, working software — from database schema to shipped product.',
-    ctaPrimary: 'View Project',
+    ctaPrimary: 'View Projects',
     ctaSecondary: 'Contact Me',
     aboutLabel: 'About',
     about: "Information Technology graduate from the University of Jeddah with a 4.06/5.00 GPA. Led a five-member team to a 1st-place win with an award-winning Field Training Management System — coordinating stakeholders, translating feedback into features, and delivering practical software as a team.",
@@ -206,7 +338,46 @@ const CONTENT = {
       { tag: 'Feb — May 2026', title: 'Team Leader, Technical Project Coordinator', org: "Kafa'at — Field Training Management System", desc: 'Led a 5-person team from requirements to delivery; designed the MySQL schema and contributed to PHP/JS development.' },
       { tag: 'June 2026', title: 'B.Sc. Information Technology', org: 'University of Jeddah · GPA 4.06/5.00', desc: 'Graduating with First Place in the College Graduation Projects Competition.' }
     ],
-    projectLabel: 'Featured Project',
+    projectLabel: 'Featured Projects',
+    projectIntro: 'Client-side security tools for networking and SOC work. Captures and logs stay in the browser.',
+    flagshipKicker: 'Flagship',
+    liveDemoLabel: 'Live Demo',
+    sourceCodeLabel: 'Source Code',
+    flagships: [
+      {
+        name: 'NetSentinel',
+        pitch: 'A fully client-side PCAP/PCAPNG analyzer that turns a capture into a SOC-style investigation.',
+        points: [
+          'Parses captures in a Web Worker and shows an overview dashboard, host graph, and flow table with hex dump',
+          'Explainable findings for SYN/port scans, SMB sweeps, DNS tunneling, C2 beaconing, ARP spoofing, cleartext credentials, suspicious TLS, and large outbound transfers',
+          'MITRE ATT&CK mapping, attack timeline, exportable report, and Arabic/English UI — nothing is uploaded'
+        ],
+        tags: ['TypeScript', 'Vite', 'Web Workers', 'MITRE ATT&CK'],
+        liveUrl: 'https://iraed1.github.io/netsentinel/',
+        codeUrl: 'https://github.com/iraed1/netsentinel',
+        shots: [
+          { src: 'assets/projects/netsentinel-overview.webp', alt: 'NetSentinel overview dashboard for an enterprise incident capture' },
+          { src: 'assets/projects/netsentinel-graph.webp', alt: 'NetSentinel interactive host graph of internal and external addresses' }
+        ]
+      },
+      {
+        name: 'ThreatLens',
+        pitch: 'A browser-based mini SIEM that ingests security logs, runs Sigma rules, and reconstructs a multi-stage intrusion.',
+        points: [
+          'Ingests Linux auth/syslog, Apache/Nginx, and Windows Security event logs in a Web Worker',
+          'Sigma rule engine, MITRE ATT&CK heatmap, incident timeline, entity graph, and hunting view',
+          'Demo dataset reconstructs recon, SQLi, webshell, SSH brute force, privilege escalation, persistence, encoded PowerShell, and log clearing'
+        ],
+        tags: ['TypeScript', 'Vite', 'Web Workers', 'Sigma', 'MITRE ATT&CK'],
+        liveUrl: 'https://iraed1.github.io/threatlens/',
+        codeUrl: 'https://github.com/iraed1/threatlens',
+        shots: [
+          { src: 'assets/projects/threatlens-overview.webp', alt: 'ThreatLens overview with incident summary, sources, and alert queue' },
+          { src: 'assets/projects/threatlens-attack.webp', alt: 'ThreatLens MITRE ATT&CK technique heatmap' }
+        ]
+      }
+    ],
+    legacyProjectLabel: 'Graduation Project',
     project: {
       award: '1st Place — Graduation Projects Competition',
       name: "Kafa'at",
@@ -278,7 +449,7 @@ const CONTENT = {
     nav: [
       { id: 'about', label: 'نبذة' },
       { id: 'journey', label: 'المسيرة' },
-      { id: 'project', label: 'المشروع' },
+      { id: 'project', label: 'المشاريع' },
       { id: 'more-projects', label: 'أخرى' },
       { id: 'skills', label: 'المهارات' },
       { id: 'contact', label: 'تواصل' }
@@ -289,7 +460,7 @@ const CONTENT = {
     heroTitle1: 'أبني أنظمة',
     heroTitle2: 'تُنجز الفعل.',
     heroSub: 'خريج تقنية معلومات أحوّل احتياجات أصحاب المصلحة إلى برمجيات عملية وفعّالة — من تصميم قواعد البيانات إلى المنتج النهائي.',
-    ctaPrimary: 'عرض المشروع',
+    ctaPrimary: 'عرض المشاريع',
     ctaSecondary: 'تواصل معي',
     aboutLabel: 'نبذة',
     about: 'خريج تقنية معلومات من جامعة جدة بمعدل تراكمي ٤.٠٦/٥.٠٠. قدت فريقًا من خمسة أعضاء لتحقيق المركز الأول بنظام إدارة التدريب الميداني الحائز على جائزة — بالتنسيق مع أصحاب المصلحة، وترجمة الملاحظات إلى ميزات، وتسليم برمجيات عملية كفريق واحد.',
@@ -304,7 +475,46 @@ const CONTENT = {
       { tag: 'فبراير — مايو ٢٠٢٦', title: 'قائد فريق ومنسّق مشاريع تقنية', org: 'كفاءات — نظام إدارة التدريب الميداني', desc: 'قيادة فريق من ٥ أعضاء من مرحلة المتطلبات حتى التسليم؛ تصميم قاعدة بيانات MySQL والمساهمة في تطوير PHP وJavaScript.' },
       { tag: 'يونيو ٢٠٢٦', title: 'بكالوريوس تقنية المعلومات', org: 'جامعة جدة · معدل ٤.٠٦/٥.٠٠', desc: 'التخرج بالمركز الأول في مسابقة مشاريع التخرج بالكلية.' }
     ],
-    projectLabel: 'مشروع مميز',
+    projectLabel: 'مشاريع مميزة',
+    projectIntro: 'أدوات أمنية تعمل داخل المتصفح لمهام الشبكات ومركز العمليات. ملفات الالتقاط والسجلات تبقى على جهازك.',
+    flagshipKicker: 'مشروع رئيسي',
+    liveDemoLabel: 'عرض مباشر',
+    sourceCodeLabel: 'الكود المصدري',
+    flagships: [
+      {
+        name: 'NetSentinel',
+        pitch: 'محلّل PCAP/PCAPNG يعمل بالكامل داخل المتصفح ويحوّل ملف الالتقاط إلى تحقيق بأسلوب مركز العمليات.',
+        points: [
+          'يفكك ملفات الالتقاط في Web Worker ويعرض لوحة نظرة عامة، ورسم المضيفين، وجدول التدفقات مع تفريغ سداسي عشري',
+          'نتائج قابلة للتفسير لمسح المنافذ وSYN، ومسح SMB، وأنفاق DNS، ومنارات C2، وانتحال ARP، وبيانات الاعتماد النصية، وTLS المشبوه، والنقل الصادر الكبير',
+          'ربط مع MITRE ATT&CK، وخط زمني للهجوم، وتقرير قابل للتصدير، وواجهة عربية/إنجليزية — دون رفع أي ملف'
+        ],
+        tags: ['TypeScript', 'Vite', 'Web Workers', 'MITRE ATT&CK'],
+        liveUrl: 'https://iraed1.github.io/netsentinel/',
+        codeUrl: 'https://github.com/iraed1/netsentinel',
+        shots: [
+          { src: 'assets/projects/netsentinel-overview.webp', alt: 'لوحة نظرة عامة في NetSentinel لالتقاط حادث مؤسسي' },
+          { src: 'assets/projects/netsentinel-graph.webp', alt: 'رسم تفاعلي لمضيفي الشبكة في NetSentinel' }
+        ]
+      },
+      {
+        name: 'ThreatLens',
+        pitch: 'منصة SIEM مصغّرة داخل المتصفح تستوعب سجلات الأمن، وتشغّل قواعد Sigma، وتعيد بناء اختراق متعدد المراحل.',
+        points: [
+          'تستوعب سجلات مصادقة/syslog في لينكس، وسجلات Apache/Nginx، وأحداث Windows Security عبر Web Worker',
+          'محرك قواعد Sigma، وخريطة MITRE ATT&CK الحرارية، وخط زمني للحوادث، ورسم الكيانات، وعرض الصيد',
+          'مجموعة تجريبية تعيد بناء الاستطلاع، وحقن SQL، وwebshell، والقوة الغاشمة على SSH، وتصعيد الصلاحيات، والاستمرارية، وPowerShell المرمّز، ومسح السجلات'
+        ],
+        tags: ['TypeScript', 'Vite', 'Web Workers', 'Sigma', 'MITRE ATT&CK'],
+        liveUrl: 'https://iraed1.github.io/threatlens/',
+        codeUrl: 'https://github.com/iraed1/threatlens',
+        shots: [
+          { src: 'assets/projects/threatlens-overview.webp', alt: 'نظرة عامة في ThreatLens مع ملخص الحادث والمصادر وطابور التنبيهات' },
+          { src: 'assets/projects/threatlens-attack.webp', alt: 'خريطة تقنيات MITRE ATT&CK في ThreatLens' }
+        ]
+      }
+    ],
+    legacyProjectLabel: 'مشروع التخرج',
     project: {
       award: 'المركز الأول — مسابقة مشاريع التخرج',
       name: 'كفاءات',
@@ -386,7 +596,11 @@ function render() {
   const c = CONTENT[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = c.dir;
-  document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'AR';
+  const langLabel = lang === 'ar' ? 'EN' : 'AR';
+  document.getElementById('langBtn').textContent = langLabel;
+  document.getElementById('langBtn').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
+  document.getElementById('langBtnMobile').textContent = langLabel;
+  document.getElementById('langBtnMobile').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل إلى العربية');
 
   // nav rail
   const navRail = document.getElementById('navRail');
@@ -439,6 +653,91 @@ function render() {
   });
 
   document.getElementById('projectLabel').textContent = c.projectLabel;
+  document.getElementById('projectIntro').textContent = c.projectIntro;
+  const flagshipList = document.getElementById('flagshipList');
+  flagshipList.innerHTML = '';
+  c.flagships.forEach((proj, i) => {
+    const card = document.createElement('article');
+    card.className = 'flagshipCard tiltCard';
+    card.dataset.tiltKey = 'flagship-' + i;
+
+    const media = document.createElement('div');
+    media.className = 'flagshipMedia';
+    proj.shots.forEach((shot, shotIndex) => {
+      const img = document.createElement('img');
+      img.src = shot.src;
+      img.alt = shot.alt;
+      img.width = 1440;
+      img.height = 900;
+      img.decoding = 'async';
+      img.loading = i === 0 && shotIndex === 0 ? 'eager' : 'lazy';
+      img.className = shotIndex === 0 ? 'flagshipShot' : 'flagshipShot flagshipShotSecondary';
+      media.appendChild(img);
+    });
+
+    const body = document.createElement('div');
+    body.className = 'flagshipBody';
+    const kicker = document.createElement('div');
+    kicker.className = 'flagshipKicker';
+    kicker.textContent = c.flagshipKicker;
+    const name = document.createElement('h2');
+    name.className = 'flagshipName';
+    name.textContent = proj.name;
+    const pitch = document.createElement('p');
+    pitch.className = 'flagshipPitch';
+    pitch.textContent = proj.pitch;
+    const points = document.createElement('div');
+    points.className = 'flagshipPoints';
+    proj.points.forEach(p => {
+      const row = document.createElement('div');
+      row.className = 'flagshipPoint';
+      const mark = document.createElement('span');
+      mark.style.color = 'oklch(0.74 0.17 335)';
+      mark.style.marginTop = '2px';
+      mark.textContent = '▸';
+      const text = document.createElement('span');
+      text.textContent = p;
+      row.appendChild(mark);
+      row.appendChild(text);
+      points.appendChild(row);
+    });
+    const tags = document.createElement('div');
+    tags.className = 'flagshipTags';
+    proj.tags.forEach(t => {
+      const tag = document.createElement('span');
+      tag.className = 'flagshipTag';
+      tag.textContent = t;
+      tags.appendChild(tag);
+    });
+    const actions = document.createElement('div');
+    actions.className = 'projectActions';
+    const liveBtn = document.createElement('a');
+    liveBtn.className = 'btnPrimary ctaPrimary';
+    liveBtn.href = proj.liveUrl;
+    liveBtn.target = '_blank';
+    liveBtn.rel = 'noopener noreferrer';
+    liveBtn.textContent = c.liveDemoLabel;
+    const codeBtn = document.createElement('a');
+    codeBtn.className = 'btnGhost ctaGhost';
+    codeBtn.href = proj.codeUrl;
+    codeBtn.target = '_blank';
+    codeBtn.rel = 'noopener noreferrer';
+    codeBtn.textContent = c.sourceCodeLabel;
+    actions.appendChild(liveBtn);
+    actions.appendChild(codeBtn);
+
+    body.appendChild(kicker);
+    body.appendChild(name);
+    body.appendChild(pitch);
+    body.appendChild(points);
+    body.appendChild(tags);
+    body.appendChild(actions);
+    card.appendChild(media);
+    card.appendChild(body);
+    flagshipList.appendChild(card);
+  });
+
+  document.getElementById('legacyProjectLabel').textContent = c.legacyProjectLabel;
   document.getElementById('projAward').textContent = c.project.award;
   document.getElementById('projName').textContent = c.project.name;
   document.getElementById('projSubtitle').textContent = c.project.subtitle;
@@ -464,7 +763,7 @@ function render() {
     const liveBtn = el('a', "display:inline-block;padding:12px 22px;border-radius:4px;background:oklch(0.74 0.17 335);color:oklch(0.12 0.02 320);font-weight:600;font-size:13px;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%);");
     liveBtn.href = c.project.liveUrl;
     liveBtn.target = '_blank';
-    liveBtn.rel = 'noopener';
+    liveBtn.rel = 'noopener noreferrer';
     liveBtn.textContent = c.project.liveLabel;
     liveBtn.className = 'ctaPrimary';
     projLinks.appendChild(liveBtn);
@@ -473,7 +772,7 @@ function render() {
     const codeBtn = el('a', "display:inline-block;padding:12px 22px;border-radius:4px;border:1px solid oklch(1 0 0 / 0.18);font-weight:600;font-size:13px;");
     codeBtn.href = c.project.codeUrl;
     codeBtn.target = '_blank';
-    codeBtn.rel = 'noopener';
+    codeBtn.rel = 'noopener noreferrer';
     codeBtn.textContent = c.project.codeLabel;
     codeBtn.className = 'ctaGhost';
     projLinks.appendChild(codeBtn);
@@ -486,7 +785,7 @@ function render() {
     const a = el('a', 'display:flex;flex-direction:column;background:oklch(0.2 0.035 320 / 0.5);border:1px solid oklch(1 0 0 / 0.1);border-radius:6px;padding:24px;');
     a.href = proj.url;
     a.target = '_blank';
-    a.rel = 'noopener';
+    a.rel = 'noopener noreferrer';
     const pointsHtml = proj.points.map(p => `<div style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:oklch(0.72 0.015 320);line-height:1.5;"><span style="color:oklch(0.74 0.17 335);margin-top:1px;">▸</span><span>${p}</span></div>`).join('');
     const tagsHtml = proj.tags.map(t => `<span style="font-family:'JetBrains Mono',monospace;font-size:11px;padding:4px 10px;border:1px solid oklch(1 0 0 / 0.12);color:oklch(0.68 0.015 320);">${t}</span>`).join('');
     a.innerHTML = `<div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px;margin-bottom:4px;">${proj.name}</div><div style="font-size:12.5px;color:oklch(0.74 0.17 335);margin-bottom:12px;">${proj.subtitle}</div><div style="font-size:13.5px;line-height:1.6;color:oklch(0.78 0.015 320);margin-bottom:16px;">${proj.desc}</div><div style="display:flex;flex-direction:column;gap:8px;margin-bottom:18px;">${pointsHtml}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;">${tagsHtml}</div>`;
@@ -546,29 +845,45 @@ function render() {
 }
 
 function attachTilt() {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-tilt-key]').forEach(card => {
+    if (reduceMotion) {
+      card.onmousemove = null;
+      card.onmouseleave = null;
+      card.style.transform = '';
+      return;
+    }
+    const strength = card.dataset.tiltKey.startsWith('flagship-') ? 3 : 8;
     card.onmousemove = (e) => {
       const rect = card.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width - 0.5;
       const py = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(1000px) rotateX(${(py * -8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg)`;
+      card.style.transform = `perspective(1000px) rotateX(${(py * -strength).toFixed(2)}deg) rotateY(${(px * strength).toFixed(2)}deg)`;
     };
     card.onmouseleave = () => { card.style.transform = ''; };
   });
   const projectCard = document.getElementById('projectCard');
-  projectCard.onmousemove = (e) => {
-    const rect = projectCard.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    projectCard.style.transform = `perspective(1000px) rotateX(${(py * -4).toFixed(2)}deg) rotateY(${(px * 4).toFixed(2)}deg)`;
-  };
-  projectCard.onmouseleave = () => { projectCard.style.transform = ''; };
+  if (!reduceMotion) {
+    projectCard.onmousemove = (e) => {
+      const rect = projectCard.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      projectCard.style.transform = `perspective(1000px) rotateX(${(py * -4).toFixed(2)}deg) rotateY(${(px * 4).toFixed(2)}deg)`;
+    };
+    projectCard.onmouseleave = () => { projectCard.style.transform = ''; };
+  } else {
+    projectCard.onmousemove = null;
+    projectCard.onmouseleave = null;
+    projectCard.style.transform = '';
+  }
 }
 
-document.getElementById('langBtn').addEventListener('click', () => {
+function toggleLang() {
   lang = lang === 'ar' ? 'en' : 'ar';
   render();
-});
+}
+document.getElementById('langBtn').addEventListener('click', toggleLang);
+document.getElementById('langBtnMobile').addEventListener('click', toggleLang);
 
 // hero parallax tilt
 const hero = document.getElementById('hero');
